@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXUS-7 — Where human consciousness meets machine precision. Explore the frontier of human augmentation technology." />
+  <title>NEXUS-7 | Human. Enhanced. Evolved.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader" class="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">
+      <span class="loader-label">INITIALIZING NEXUS-7</span>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <span class="loader-percent" id="loaderPercent">0%</span>
+    </div>
+  </div>
+
+  <!-- SCAN LINE OVERLAY -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <!-- NOISE OVERLAY -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" id="navLogo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">NEXUS<span class="logo-accent">-7</span></span>
+        <span class="logo-bracket">]</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-label="01">IDENTITY</a></li>
+        <li><a href="#augments" class="nav-link" data-label="02">AUGMENTS</a></li>
+        <li><a href="#neural" class="nav-link" data-label="03">NEURAL</a></li>
+        <li><a href="#specs" class="nav-link" data-label="04">SPECS</a></li>
+        <li><a href="#contact" class="nav-link" data-label="05">SYNC</a></li>
+      </ul>
+      <button class="nav-cta" id="navCta">
+        <span class="btn-inner">INITIATE</span>
+        <span class="btn-glow"></span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-hud hero-hud--tl" aria-hidden="true">
+      <span>SYS:ONLINE</span>
+      <span>UPLINK:ACTIVE</span>
+    </div>
+    <div class="hero-hud hero-hud--tr" aria-hidden="true">
+      <span id="heroTime">00:00:00</span>
+      <span>LAT:28.6139°N</span>
+    </div>
+    <div class="hero-hud hero-hud--bl" aria-hidden="true">
+      <span>BUILD:7.4.2</span>
+      <span>CORE:NEXUS</span>
+    </div>
+    <div class="hero-hud hero-hud--br" aria-hidden="true">
+      <span>CPU:████░ 84%</span>
+      <span>MEM:███░░ 67%</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">GENERATION SEVEN PROTOCOL</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="title-line title-line--1" data-glitch="HUMAN">HUMAN</span>
+        <span class="title-separator">
+          <svg viewBox="0 0 200 30" class="sep-svg" aria-hidden="true">
+            <line x1="0" y1="15" x2="200" y2="15" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="4 4"/>
+          </svg>
+        </span>
+        <span class="title-line title-line--2" data-glitch="ENHANCED">ENHANCED</span>
+        <span class="title-separator">
+          <svg viewBox="0 0 200 30" class="sep-svg" aria-hidden="true">
+            <line x1="0" y1="15" x2="200" y2="15" stroke="var(--amber)" stroke-width="1" stroke-dasharray="4 4"/>
+          </svg>
+        </span>
+        <span class="title-line title-line--3" data-glitch="EVOLVED">EVOLVED</span>
+      </h1>
+      <p class="hero-sub">
+        Where biological consciousness meets silicon precision.<br/>
+        The boundary between man and machine — <em>dissolved</em>.
+      </p>
+      <div class="hero-actions">
+        <a href="#augments" class="btn btn--primary" id="heroPrimary">
+          <span class="btn-text">EXPLORE AUGMENTS</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#neural" class="btn btn--ghost" id="heroSecondary">
+          <span class="btn-text">NEURAL DIVE</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip"><span class="stat-num">2.4M</span><span class="stat-lbl">AUGMENTED</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-chip"><span class="stat-num">340x</span><span class="stat-lbl">FASTER</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-chip"><span class="stat-num">∞</span><span class="stat-lbl">POTENTIAL</span></div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">SCROLL</span>
+    </div>
+  </section>
+
+  <!-- IDENTITY SECTION -->
+  <section class="identity" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// 01 — IDENTITY</span>
+        <h2 class="section-title">The <span class="text-cyan">Merge</span><br/>Has Begun</h2>
+      </div>
+      <div class="identity-grid">
+        <div class="identity-visual" aria-hidden="true">
+          <div class="orb-wrapper">
+            <div class="orb"></div>
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-ring ring-3"></div>
+            <div class="orb-circuit">
+              <svg viewBox="0 0 300 300" class="circuit-svg">
+                <g stroke="var(--cyan)" stroke-width="0.8" fill="none" opacity="0.6">
+                  <path d="M150 50 L150 100 L100 100 L100 150"/>
+                  <path d="M150 50 L200 50 L200 120 L250 120"/>
+                  <path d="M50 150 L100 150 L100 200 L150 200"/>
+                  <path d="M250 150 L220 150 L220 200 L180 200"/>
+                  <path d="M150 250 L150 210 L80 210 L80 180"/>
+                  <circle cx="100" cy="100" r="4" fill="var(--cyan)"/>
+                  <circle cx="200" cy="120" r="3" fill="var(--amber)"/>
+                  <circle cx="100" cy="200" r="4" fill="var(--cyan)"/>
+                  <circle cx="80" cy="180" r="3" fill="var(--crimson)"/>
+                  <circle cx="250" cy="120" r="3" fill="var(--amber)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="identity-content">
+          <p class="identity-lead">
+            You are not just a biological entity. You are a platform — a living operating system waiting for its next upgrade.
+          </p>
+          <p class="identity-body">
+            NEXUS-7 pioneers the seamless integration of synthetic neural pathways with organic brain tissue. Our proprietary BioLink™ protocol eliminates the rejection barrier, creating a true symbiosis between carbon and silicon.
+          </p>
+          <div class="identity-features">
+            <div class="feat-item">
+              <span class="feat-icon">◈</span>
+              <div>
+                <strong>Zero Latency Interface</strong>
+                <p>Thought-to-action in 0.003ms — faster than your synapses fire.</p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <span class="feat-icon feat-icon--amber">◈</span>
+              <div>
+                <strong>Organic Integration</strong>
+                <p>Bio-compatible nanomesh adapts to your unique neural signature.</p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <span class="feat-icon feat-icon--crimson">◈</span>
+              <div>
+                <strong>Self-Evolving AI Core</strong>
+                <p>Machine learning that grows with you, not despite you.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUGMENTS SECTION -->
+  <section class="augments" id="augments">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// 02 — AUGMENTS</span>
+        <h2 class="section-title">Choose Your <span class="text-amber">Upgrade</span></h2>
+        <p class="section-sub">Six tiers of human augmentation. Tailored to your mission profile.</p>
+      </div>
+      <div class="augments-grid">
+        <div class="aug-card" data-tier="TIER-I" id="aug1">
+          <div class="aug-header">
+            <div class="aug-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="24" cy="24" r="10"/>
+                <path d="M24 8v4M24 36v4M8 24h4M36 24h4"/>
+                <circle cx="24" cy="24" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="aug-tier">TIER-I</span>
+          </div>
+          <h3 class="aug-title">OCULAR MATRIX</h3>
+          <p class="aug-desc">Retinal implant with 32x optical zoom, thermal vision, AR overlay, and real-time object recognition.</p>
+          <div class="aug-stats">
+            <div class="aug-bar"><span class="aug-bar-label">RESOLUTION</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 95%"></div></div></div>
+            <div class="aug-bar"><span class="aug-bar-label">RANGE</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 78%"></div></div></div>
+          </div>
+          <a href="#contact" class="aug-cta">INSTALL →</a>
+        </div>
+
+        <div class="aug-card aug-card--featured" data-tier="TIER-III" id="aug2">
+          <div class="aug-badge">MOST CHOSEN</div>
+          <div class="aug-header">
+            <div class="aug-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M24 4 L40 14 L40 34 L24 44 L8 34 L8 14 Z"/>
+                <path d="M24 12 L33 17 L33 31 L24 36 L15 31 L15 17 Z"/>
+                <circle cx="24" cy="24" r="4" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="aug-tier">TIER-III</span>
+          </div>
+          <h3 class="aug-title">NEURAL CORTEX</h3>
+          <p class="aug-desc">Full prefrontal augmentation with memory expansion, parallel processing cores, and cognitive speed enhancement.</p>
+          <div class="aug-stats">
+            <div class="aug-bar"><span class="aug-bar-label">COGNITION</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 340%"></div></div></div>
+            <div class="aug-bar"><span class="aug-bar-label">MEMORY</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 88%"></div></div></div>
+          </div>
+          <a href="#contact" class="aug-cta">INSTALL →</a>
+        </div>
+
+        <div class="aug-card" data-tier="TIER-II" id="aug3">
+          <div class="aug-header">
+            <div class="aug-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 24 Q12 8 24 8 Q36 8 36 24"/>
+                <rect x="8" y="24" width="32" height="16" rx="4"/>
+                <line x1="16" y1="32" x2="32" y2="32"/>
+                <circle cx="24" cy="28" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="aug-tier">TIER-II</span>
+          </div>
+          <h3 class="aug-title">EXOSKELETON</h3>
+          <p class="aug-desc">Carbon-titanium lattice fused to skeletal structure. 12x strength amplification with kinetic energy recovery.</p>
+          <div class="aug-stats">
+            <div class="aug-bar"><span class="aug-bar-label">STRENGTH</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 92%"></div></div></div>
+            <div class="aug-bar"><span class="aug-bar-label">ENDURANCE</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 85%"></div></div></div>
+          </div>
+          <a href="#contact" class="aug-cta">INSTALL →</a>
+        </div>
+
+        <div class="aug-card" data-tier="TIER-II" id="aug4">
+          <div class="aug-header">
+            <div class="aug-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 24 Q10 16 18 14 L24 12 L30 14 Q38 16 38 24 Q38 36 24 42 Q10 36 10 24Z"/>
+                <path d="M24 20 L24 30M20 24 L28 24"/>
+              </svg>
+            </div>
+            <span class="aug-tier">TIER-II</span>
+          </div>
+          <h3 class="aug-title">CARDIO PULSE</h3>
+          <p class="aug-desc">Synthetic heart with variable output, built-in defibrillator, and real-time blood chemistry optimization.</p>
+          <div class="aug-stats">
+            <div class="aug-bar"><span class="aug-bar-label">OUTPUT</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 80%"></div></div></div>
+            <div class="aug-bar"><span class="aug-bar-label">STABILITY</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 99%"></div></div></div>
+          </div>
+          <a href="#contact" class="aug-cta">INSTALL →</a>
+        </div>
+
+        <div class="aug-card" data-tier="TIER-IV" id="aug5">
+          <div class="aug-header">
+            <div class="aug-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="24" cy="24" r="16"/>
+                <path d="M24 8 L24 16M24 32 L24 40M8 24 L16 24M32 24 L40 24"/>
+                <path d="M13 13 L19 19M29 29 L35 35M35 13 L29 19M19 29 L13 35"/>
+                <circle cx="24" cy="24" r="5"/>
+              </svg>
+            </div>
+            <span class="aug-tier">TIER-IV</span>
+          </div>
+          <h3 class="aug-title">DEEP SYNC</h3>
+          <p class="aug-desc">Quantum-entangled consciousness uplink. Share senses, transfer memories, achieve collective intelligence.</p>
+          <div class="aug-stats">
+            <div class="aug-bar"><span class="aug-bar-label">BANDWIDTH</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 73%"></div></div></div>
+            <div class="aug-bar"><span class="aug-bar-label">SECURITY</span><div class="aug-bar-track"><div class="aug-bar-fill" style="--fill: 96%"></div></div></div>
+          </div>
+          <a href="#contact" class="aug-cta">INSTALL →</a>
+        </div>
+
+        <div class="aug-card" data-tier="TIER-V" id="aug6">
+          <div class="aug-header">
+            <div class="aug-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M24 4 L44 24 L24 44 L4 24 Z"/>
+                <path d="M24 12 L36 24 L24 36 L12 24 Z"/>
+                <circle cx="24" cy="24" r="4" fill="currentColor"/>
+                <path d="M24 4 L24 12M24 36 L24 44M4 24 L12 24M36 24 L44 24"/>
+              </svg>
+            </div>
+            <span class="aug-tier">TIER-V</span>
+          </div>
+          <h3 class="aug-title">OMEGA PROTOCOL</h3>
+          <p class="aug-desc">Full-body integration. Classified capabilities. Reserved for those who are ready to transcend all limitations.</p>
+          <div class="aug-stats">
+            <div class="aug-bar"><span class="aug-bar-label">POWER</span><div class="aug-bar-track"><div class="aug-bar-fill aug-bar-fill--classified" style="--fill: 100%"></div></div></div>
+            <div class="aug-bar"><span class="aug-bar-label">ACCESS</span><div class="aug-bar-track"><div class="aug-bar-fill aug-bar-fill--classified" style="--fill: 100%"></div></div></div>
+          </div>
+          <a href="#contact" class="aug-cta aug-cta--classified">CLASSIFIED →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEURAL NETWORK SECTION -->
+  <section class="neural" id="neural">
+    <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+    <div class="container neural-content">
+      <div class="section-header section-header--center">
+        <span class="section-tag">// 03 — NEURAL INTERFACE</span>
+        <h2 class="section-title">Your Mind.<br/><span class="text-cyan">Reimagined.</span></h2>
+        <p class="section-sub">A living mesh of 847 billion synthetic neurons — mapping, learning, and growing alongside your organic tissue.</p>
+      </div>
+      <div class="neural-stats">
+        <div class="n-stat" id="nstat1">
+          <div class="n-stat-num" data-target="847">0</div>
+          <div class="n-stat-unit">Billion</div>
+          <div class="n-stat-label">Synthetic Neurons</div>
+        </div>
+        <div class="n-stat" id="nstat2">
+          <div class="n-stat-num" data-target="003">0</div>
+          <div class="n-stat-unit">Milliseconds</div>
+          <div class="n-stat-label">Thought Latency</div>
+        </div>
+        <div class="n-stat" id="nstat3">
+          <div class="n-stat-num" data-target="99">0</div>
+          <div class="n-stat-unit">%</div>
+          <div class="n-stat-label">Uptime Guarantee</div>
+        </div>
+        <div class="n-stat" id="nstat4">
+          <div class="n-stat-num" data-target="2400000">0</div>
+          <div class="n-stat-unit">+</div>
+          <div class="n-stat-label">Augmented Humans</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS SECTION -->
+  <section class="specs" id="specs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// 04 — TECHNICAL SPECS</span>
+        <h2 class="section-title">Built to <span class="text-amber">Spec</span></h2>
+      </div>
+      <div class="specs-layout">
+        <div class="specs-terminal" id="specsTerminal">
+          <div class="terminal-header">
+            <span class="t-dot t-dot--r"></span>
+            <span class="t-dot t-dot--y"></span>
+            <span class="t-dot t-dot--g"></span>
+            <span class="t-title">NEXUS-7 / sys-readout</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <div class="t-line t-line--prompt"><span class="t-prompt">$</span> <span class="t-cmd">nexus --status --verbose</span></div>
+          </div>
+        </div>
+        <div class="specs-list">
+          <div class="spec-row" id="spec1">
+            <span class="spec-key">PROCESSOR</span>
+            <span class="spec-val">Quantum BioChip QBC-7 @ 240 GHz</span>
+          </div>
+          <div class="spec-row" id="spec2">
+            <span class="spec-key">MEMORY</span>
+            <span class="spec-val">4 Petabyte Engram Storage</span>
+          </div>
+          <div class="spec-row" id="spec3">
+            <span class="spec-key">BANDWIDTH</span>
+            <span class="spec-val">12 Tbps Neural Link</span>
+          </div>
+          <div class="spec-row" id="spec4">
+            <span class="spec-key">POWER SOURCE</span>
+            <span class="spec-val">Bio-kinetic + ATP Harvesting</span>
+          </div>
+          <div class="spec-row" id="spec5">
+            <span class="spec-key">OS</span>
+            <span class="spec-val">NexusOS v7.4.2 — Self-Patching</span>
+          </div>
+          <div class="spec-row" id="spec6">
+            <span class="spec-key">SECURITY</span>
+            <span class="spec-val">4096-bit Biometric Encryption</span>
+          </div>
+          <div class="spec-row" id="spec7">
+            <span class="spec-key">COMPATIBILITY</span>
+            <span class="spec-val">All Human Genotypes (v1.0+)</span>
+          </div>
+          <div class="spec-row" id="spec8">
+            <span class="spec-key">WARRANTY</span>
+            <span class="spec-val">Lifetime / Consciousness Guarantee</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="section-tag">// FIELD REPORTS</span>
+        <h2 class="section-title">From the <span class="text-cyan">Augmented</span></h2>
+      </div>
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-slide active" id="testi1">
+          <blockquote class="testi-quote">"I processed a decade's worth of data in four minutes. NEXUS didn't just upgrade my brain — it gave me a new one."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="--hue:180">MK</div>
+            <div><strong>Dr. Mira Kwan</strong><span>Quantum Physicist, CERN</span></div>
+          </div>
+          <div class="testi-id">ID: CYB-00312 // TIER-III</div>
+        </div>
+        <div class="testi-slide" id="testi2">
+          <blockquote class="testi-quote">"The Ocular Matrix caught a microexpression that my team missed. Three lives saved. This technology is not the future — it's now."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="--hue:25">JR</div>
+            <div><strong>Capt. Jonas Rael</strong><span>Crisis Response Unit</span></div>
+          </div>
+          <div class="testi-id">ID: CYB-00891 // TIER-I</div>
+        </div>
+        <div class="testi-slide" id="testi3">
+          <blockquote class="testi-quote">"I no longer sleep to rest — I sleep to update. NEXUS runs maintenance at 3AM while I dream. Evolution has a new name."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="--hue:350">AV</div>
+            <div><strong>Alexa Vorn</strong><span>Tech Entrepreneur, Series-A</span></div>
+          </div>
+          <div class="testi-id">ID: CYB-01044 // TIER-IV</div>
+        </div>
+      </div>
+      <div class="testi-controls">
+        <button class="testi-btn" id="prevTesti" aria-label="Previous testimonial">‹</button>
+        <div class="testi-dots">
+          <span class="testi-dot active" data-idx="0"></span>
+          <span class="testi-dot" data-idx="1"></span>
+          <span class="testi-dot" data-idx="2"></span>
+        </div>
+        <button class="testi-btn" id="nextTesti" aria-label="Next testimonial">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-bg" aria-hidden="true">
+      <div class="contact-grid"></div>
+    </div>
+    <div class="container">
+      <div class="contact-inner">
+        <div class="section-tag">// 05 — SYNC</div>
+        <h2 class="contact-title">Ready to <span class="text-cyan">Transcend</span>?</h2>
+        <p class="contact-sub">Register your interest. Our neural specialists will establish uplink within 48 hours.</p>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nameInput" class="form-label">DESIGNATION</label>
+              <input type="text" id="nameInput" class="form-input" placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="emailInput" class="form-label">UPLINK ADDRESS</label>
+              <input type="email" id="emailInput" class="form-input" placeholder="your@email.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tierSelect" class="form-label">DESIRED TIER</label>
+            <select id="tierSelect" class="form-input form-select">
+              <option value="">SELECT AUGMENTATION TIER</option>
+              <option>TIER-I — Ocular Matrix</option>
+              <option>TIER-II — Exoskeleton / Cardio Pulse</option>
+              <option>TIER-III — Neural Cortex</option>
+              <option>TIER-IV — Deep Sync</option>
+              <option>TIER-V — Omega Protocol (Classified)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="messageInput" class="form-label">MISSION BRIEF</label>
+            <textarea id="messageInput" class="form-input form-textarea" placeholder="Describe your enhancement goals..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            <span class="btn-text">ESTABLISH UPLINK</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 L11 13M22 2 L15 22 L11 13 L2 9 Z"/></svg>
+          </button>
+        </form>
+        <div class="form-success hidden" id="formSuccess">
+          <span class="success-icon">◉</span>
+          <strong>UPLINK ESTABLISHED</strong>
+          <p>Neural signature recorded. Our team will contact you within 48 hours. Welcome to the next phase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="logo-bracket">[</span>NEXUS<span class="logo-accent">-7</span><span class="logo-bracket">]</span>
+        <p>Human. Enhanced. Evolved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">Identity</a>
+        <a href="#augments">Augments</a>
+        <a href="#neural">Neural</a>
+        <a href="#specs">Specs</a>
+        <a href="#contact">Sync</a>
+      </div>
+      <div class="footer-copy">
+        <span>© 2047 NEXUS-7 CORP. ALL CONSCIOUSNESS RESERVED.</span>
+        <span class="footer-status">SYS:ONLINE ◉</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
